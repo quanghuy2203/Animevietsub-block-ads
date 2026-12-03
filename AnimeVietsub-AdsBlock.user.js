@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AnimeVietsub AdsBlock Pro
 // @namespace    https://github.com/quanghuy2203/Animevietsub-block-ads
-// @version      3.0.2
+// @version      3.0.3
 // @description  Block banners, popups and overlays
 // @match        *://*/*
 // @run-at       document-start
@@ -260,7 +260,7 @@
         // Quet lai dinh ky
         setInterval(clean, 2000);
 
-        console.log('[AVS] AdsBlock Pro 3.0.2 active');
+        console.log('[AVS] AdsBlock Pro 3.0.3 active');
     }
 
     if (document.readyState === 'loading') {
