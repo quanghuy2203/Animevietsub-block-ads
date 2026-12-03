@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AnimeVietsub AdsBlock Pro
 // @namespace    https://github.com/quanghuy2203/Animevietsub-block-ads
-// @version      3.0.3
+// @version      3.0.4
 // @description  Block banners, popups and overlays
 // @match        *://*/*
 // @run-at       document-start
@@ -19,7 +19,7 @@
     // Khong anh huong Auto Verify
     if (location.pathname.includes('xac-minh.php')) return;
 
-    const ads = /uk88|3bet|yo88|debet|gemwin|rikvip|win79|zbet|hdbet|vin88|1xbet|kubet|fun88|bet88|popads|adsterra|doubleclick|googlesyndication/i;
+    const ads = /uk88|bom88|3bet|yo88|debet|gemwin|rikvip|win79|zbet|hdbet|vin88|1xbet|kubet|fun88|bet88|popads|adsterra|doubleclick|googlesyndication/i;
 
     const selectors = [
         '.ads',
@@ -260,7 +260,7 @@
         // Quet lai dinh ky
         setInterval(clean, 2000);
 
-        console.log('[AVS] AdsBlock Pro 3.0.3 active');
+        console.log('[AVS] AdsBlock Pro 3.0.4 active');
     }
 
     if (document.readyState === 'loading') {
