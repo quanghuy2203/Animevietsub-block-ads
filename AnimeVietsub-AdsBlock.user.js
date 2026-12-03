@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         AnimeVietsub AdsBlock Pro
 // @namespace    https://github.com/quanghuy2203/Animevietsub-block-ads
-// @version      3.0.1
+// @version      3.0.2
 // @description  Block banners, popups and overlays
 // @match        *://*/*
 // @run-at       document-start
-// @grant        none
+// @grant        unsafeWindow
 // @updateURL    https://raw.githubusercontent.com/quanghuy2203/Animevietsub-block-ads/main/AnimeVietsub-AdsBlock.user.js
 // @downloadURL  https://raw.githubusercontent.com/quanghuy2203/Animevietsub-block-ads/main/AnimeVietsub-AdsBlock.user.js
 // ==/UserScript==
@@ -55,8 +55,45 @@
         el.style.setProperty('pointer-events', 'none', 'important');
     }
 
-    // Chan popup mo tab moi
-    window.open = () => null;
+    // Chan popup mo tab moi, ke ca popup duoc goi tu ma trang
+    const pageWindow = typeof unsafeWindow !== 'undefined'
+        ? unsafeWindow
+        : window;
+
+    const blockedOpen = () => null;
+    try {
+        pageWindow.open = blockedOpen;
+        window.open = blockedOpen;
+    } catch (_) {
+        // Mot so trinh duyet khong cho phep ghi de window.open
+    }
+
+    // Chan link mo sang website quang cao khi click o bat ky vi tri nao
+    function isExternalAdUrl(value) {
+        if (!value) return false;
+
+        try {
+            const url = new URL(value, location.href);
+            return ads.test(value) ||
+                (url.origin !== location.origin &&
+                    /^(https?:)?\/\//i.test(value));
+        } catch (_) {
+            return ads.test(String(value));
+        }
+    }
+
+    function blockAdNavigation(event) {
+        const target = event.target?.closest?.('a[href]');
+        const href = target?.href || '';
+
+        if (href && isExternalAdUrl(href)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    }
+
+    window.addEventListener('click', blockAdNavigation, true);
+    document.addEventListener('click', blockAdNavigation, true);
 
     // CSS chan quang cao
     function addStyle() {
@@ -223,7 +260,7 @@
         // Quet lai dinh ky
         setInterval(clean, 2000);
 
-        console.log('[AVS] AdsBlock Pro 3.0 active');
+        console.log('[AVS] AdsBlock Pro 3.0.2 active');
     }
 
     if (document.readyState === 'loading') {
